@@ -4,6 +4,8 @@ All notable changes to ProteoVault are documented here.
 
 ## [Unreleased]
 
+## [0.2.7] - 2026-12-01
+
 ### Added
 
 - Discover and import OpenSWATH matrices and reports from quantitate-ProteomicDIA v2.0.0, preserving fraction-specific precursor measurements and importing repeated protein-group quantities once per sample and method (2026-12-01).
@@ -107,4 +109,5 @@ All notable changes to ProteoVault are documented here.
 [0.2.4]: https://github.com/TheBoutrosLab/package-ProteoVault/compare/v0.2.3...v0.2.4
 [0.2.5]: https://github.com/TheBoutrosLab/package-ProteoVault/compare/v0.2.4...v0.2.5
 [0.2.6]: https://github.com/TheBoutrosLab/package-ProteoVault/compare/v0.2.5...v0.2.6
-[unreleased]: https://github.com/TheBoutrosLab/package-ProteoVault/compare/v0.2.6...HEAD
+[0.2.7]: https://github.com/TheBoutrosLab/package-ProteoVault/compare/v0.2.6...v0.2.7
+[unreleased]: https://github.com/TheBoutrosLab/package-ProteoVault/compare/v0.2.7...HEAD

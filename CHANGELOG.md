@@ -4,6 +4,11 @@ All notable changes to ProteoVault are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Discover and import OpenSWATH matrices and reports from quantitate-ProteomicDIA v2.0.0, preserving fraction-specific precursor measurements and importing repeated protein-group quantities once per sample and method (2026-12-01).
+- Add `precursor_quant.fraction_id` and expose it in `precursor_quant_long` in schema 1.2.0.
+
 ## [0.2.6] - 2026-11-20
 
 ### Changed

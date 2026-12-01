@@ -5,6 +5,7 @@ import json
 from time import perf_counter
 
 from proteovault.importers.diann import DIANNImporter
+from proteovault.importers.openswath import OpenSWATHImporter
 from proteovault.importers.fasta import FASTAImporter
 from proteovault.importers.idxml import IdXMLImporter
 from proteovault.importers.pin import PINImporter
@@ -92,6 +93,8 @@ class ImportCoordinator:
     def importer_class(format_name):
         if format_name.startswith("diann_"):
             return DIANNImporter
+        if format_name.startswith("openswath_"):
+            return OpenSWATHImporter
         return {
             "idxml": IdXMLImporter,
             "pin": PINImporter,

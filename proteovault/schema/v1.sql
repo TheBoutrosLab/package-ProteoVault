@@ -94,7 +94,7 @@ CREATE TABLE precursor_quant (
     precursor_id BIGINT NOT NULL, channel_id BIGINT NOT NULL,
     source_id BIGINT NOT NULL, method_id INTEGER NOT NULL,
     quantity DOUBLE, q_value DOUBLE, pep DOUBLE,
-    source_element_id VARCHAR, source_map_id INTEGER,
+    source_element_id VARCHAR, source_map_id INTEGER, fraction_id VARCHAR,
     rt_seconds DOUBLE, rt_start_seconds DOUBLE, rt_stop_seconds DOUBLE,
     spectrum_id BIGINT
 );
@@ -175,7 +175,7 @@ CREATE VIEW protein_quant_long AS
 CREATE VIEW precursor_quant_long AS
     SELECT s.sample_name, p.precursor_id, f.modified_sequence, f.notation, p.charge,
         t.name AS method, q.quantity, q.q_value, q.pep, q.source_id,
-        q.quant_id, q.source_element_id, q.source_map_id,
+        q.quant_id, q.source_element_id, q.source_map_id, q.fraction_id,
         q.rt_seconds, q.rt_start_seconds, q.rt_stop_seconds, q.spectrum_id
     FROM precursor_quant q JOIN quant_methods t USING(method_id) JOIN precursors p USING(precursor_id)
     JOIN peptidoforms f USING(peptidoform_id) JOIN quant_channels c USING(channel_id)

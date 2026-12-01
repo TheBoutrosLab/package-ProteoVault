@@ -72,21 +72,24 @@ class PipelineOutputDiscovery:
         warnings = []
         if layer == "core":
             quant_roots = sorted(
-                workflow.glob("quantitate-ProteomicDIA-*/*/output/DIA-NN")
+                [*workflow.glob("quantitate-ProteomicDIA-*/*/output/DIA-NN"),
+                 *workflow.glob("quantitate-ProteomicDIA-*/*/output/OpenSWATH")]
             )
             if len(quant_roots) != 1:
                 raise ValueError(
-                    f"Expected one published DIA-NN output under {workflow}; found {len(quant_roots)}"
+                    f"Expected one published DIA-NN or OpenSWATH output under {workflow}; "
+                    f"found {len(quant_roots)}"
                 )
             quant = quant_roots[0]
+            engine = "openswath" if quant.name == "OpenSWATH" else "diann"
             if len(list(quant.glob("*-report.pg_matrix.tsv"))) != 1:
                 raise ValueError(
-                    f"Expected one DIA-NN protein-group matrix under {quant}"
+                    f"Expected one {quant.name} protein-group matrix under {quant}"
                 )
             for pattern, format_name in [
-                ("*-report.pg_matrix.tsv", "diann_pg_matrix"),
-                ("*-report.pr_matrix.tsv", "diann_pr_matrix"),
-                ("*-report.tsv", "diann_report"),
+                ("*-report.pg_matrix.tsv", f"{engine}_pg_matrix"),
+                ("*-report.pr_matrix.tsv", f"{engine}_pr_matrix"),
+                ("*-report.tsv", f"{engine}_report"),
             ]:
                 matches = sorted(quant.glob(pattern))
                 if len(matches) > 1:
@@ -94,8 +97,8 @@ class PipelineOutputDiscovery:
                 artifacts.extend(
                     self.artifact(p, format_name, "quantitation") for p in matches
                 )
-                if format_name == "diann_report" and not matches:
-                    warnings.append("No DIA-NN report quantities found")
+                if format_name == f"{engine}_report" and not matches:
+                    warnings.append(f"No {quant.name} report quantities found")
             validation = self.child_pipeline(workflow, "validate-ProteomicPSM-*")
             if validation:
                 artifacts.extend(
@@ -116,7 +119,7 @@ class PipelineOutputDiscovery:
                 warnings.append(
                     "No supported cohort inference idXML found; quantitative groups remain available"
                 )
-            if not any(item["format"] in ("diann_pr_matrix",) for item in artifacts):
+            if not any(item["format"] == f"{engine}_pr_matrix" for item in artifacts):
                 warnings.append("No precursor quantities found")
         elif layer == "qc":
             artifacts.extend(self.qc_artifacts(workflow, analysis["dataset_id"]))

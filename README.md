@@ -2,7 +2,7 @@
 
 ProteoVault stores linked proteomics results in a portable DuckDB database for analysis in R, Python, and SQL. It imports completed metapipeline-ProteomicDIA analyses and DDA ProteinQuantifier LFQ or TMT abundance tables.
 
-Core builds retain available DIA-NN protein-group and precursor quantities from both the matrices and the detailed report.
+Core builds retain available DIA-NN or OpenSWATH protein-group and precursor quantities from both the matrices and the detailed report.
 
 Use `proteovault update-paths` to repair recorded source paths after moving a completed analysis; see the command-line guide for options and validation behavior.
 

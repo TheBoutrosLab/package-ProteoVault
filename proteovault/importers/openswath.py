@@ -136,19 +136,19 @@ class OpenSWATHImporter(BaseImporter):
         key = (text, members)
         if key not in self.groups:
             accessions = [part for part in members.split(";") if part]
+            if len(self.groups) >= 100000:
+                self.groups.clear()
             self.groups[key] = self.database.group(
                 self.source_id, text, accessions, "OpenSWATH")
-            if len(self.groups) > 100000:
-                self.groups.clear()
         return self.groups[key]
 
     def precursor(self, row):
         key = (row["Stripped.Sequence"], row["Modified.Sequence"],
                int(row["Precursor.Charge"]))
         if key not in self.precursors:
-            self.precursors[key] = self.database.precursor(*key, "OpenSWATH")
-            if len(self.precursors) > 100000:
+            if len(self.precursors) >= 100000:
                 self.precursors.clear()
+            self.precursors[key] = self.database.precursor(*key, "OpenSWATH")
         return self.precursors[key]
 
     def map_precursor(self, precursor, group):
